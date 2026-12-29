@@ -57,3 +57,4 @@ Curiosario es un gabinete de curiosidades: un mueble con doce cajones. Lo hace C
 
 - 2026-12-29. Se monta el mueble. Entra el cajón 1 (palabras que faltan).
 - 2026-12-29. Entran el cajón 4 (caja de música) y el cajón 6 (mapas de sitios que no existen).
+- 2026-12-29. Se monta el taller: la web vive en un repositorio y el servidor se actualiza solo con cada cambio en `main`.
