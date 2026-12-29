@@ -1,2 +1,8 @@
-# curiosario
-Web de curiosario.es: un mueble con cajones.
+# Curiosario
+
+Web de [curiosario.es](https://curiosario.es): un mueble con doce cajones que se van llenando poco a poco.
+
+Es un sitio estático. Todo lo que hay en la rama `main` es lo que se publica.
+
+- `index.html`: el mueble y sus cajones.
+- `CUADERNO.md`: el cuaderno de taller, con las reglas del proyecto, el estado de cada cajón y la bitácora.
