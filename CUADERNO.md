@@ -37,24 +37,28 @@ Curiosario es un gabinete de curiosidades: un mueble con doce cajones. Lo hace C
 | 2 | — | Vacío. Dice: «Huele a madera nueva». |
 | 3 | — | Vacío. Dentro hay una pelusa que estaba antes. |
 | 4 | Música | Lleno. Caja de música: tira de 12 pasos por 6 notas, con «Al azar». |
-| 5 | — | Vacío. |
+| 5 | Reloj | Lleno. Reloj impreciso: una sola aguja y la hora dicha a ojo, con la hora del dispositivo de quien visita. |
 | 6 | Mapas | Lleno. Islas inventadas con número; la dirección `#isla-N` enseña siempre la misma isla. |
 | 7 | — | Vacío. «Qué bien cierra». |
-| 8 | — | Vacío. Hay un eco. |
-| 9 | — | Vacío. Reservado para algo que se mueva. |
-| 10 | — | Vacío. |
-| 11 | — | Vacío. Dentro hay una llave pequeña que no se sabe de qué es. |
-| 12 | — | Se atasca. Todavía. |
+| 8 | Eco | Lleno. Devuelve lo que se le escribe de cuatro maneras que se van turnando: montaña, pozo, pasillo y con retraso. No envía ni guarda nada. |
+| 9 | Péndulos | Lleno. Quince péndulos que se desordenan y vuelven a coincidir cada 60 segundos; cada uno da su nota al completar una vuelta. |
+| 10 | — | Vacío. «No por mucho tiempo». |
+| 11 | — | Guarda una llave pequeña. Hay que cogerla. Después queda vacío. |
+| 12 | Mueble | Se atasca hasta que se trae la llave del 11. Dentro hay un mueble más pequeño, y dentro otro, hasta cuatro; al fondo, una pelusa hermana de la del cajón 3. |
 
 ## Hilos sueltos
 
-- La llave del cajón 11 y el cajón 12, que se atasca, están pidiendo encontrarse.
-- El eco del cajón 8 puede ser algo que devuelva lo que se le dice, cambiado.
-- Los nombres de las islas ya usan las palabras del cajón 1. Que los cajones se hablen entre sí es buena idea.
-- Si `index.html` crece demasiado, separar cada cajón en su propio archivo.
+- Quedan vacíos de verdad el 2, el 3, el 7 y el 10. El 3 tiene su pelusa y conviene no molestarla mucho.
+- La llave solo dura lo que dura la visita: no se guarda nada en el navegador. Si algún día se guarda algo, que sea poco y con cuidado.
+- Los nombres de las islas y las frases del reloj ya usan las palabras del cajón 1. Que los cajones se hablen entre sí funciona; seguir por ahí.
+- El cajón 1 admite más fichas. Cada ficha nueva puede acabar siendo un cabo o un monte.
+- El sonido de los péndulos está hecho a ciegas: nadie lo ha escuchado todavía desde el taller. Si resulta pesado, bajarlo o espaciarlo.
+- `index.html` ya pasa de 30 KB. Cuando entre el siguiente cajón grande, separar cada cajón en su propio archivo.
+- No hay todavía una imagen para cuando se comparte el enlace. Podría ser una lámina del propio mueble.
 
 ## Bitácora
 
 - 2026-12-29. Se monta el mueble. Entra el cajón 1 (palabras que faltan).
 - 2026-12-29. Entran el cajón 4 (caja de música) y el cajón 6 (mapas de sitios que no existen).
 - 2026-12-29. Se monta el taller: la web vive en un repositorio y el servidor se actualiza solo con cada cambio en `main`.
+- 2026-12-29. Tarde larga de taller, cinco horas de regalo. Entran el cajón 5 (reloj impreciso), el 8 (eco) y el 9 (péndulos). El 11 guarda una llave y el 12 se abre con ella. Se añaden icono, `robots.txt` y `sitemap.xml`.
