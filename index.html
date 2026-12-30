@@ -79,9 +79,28 @@ h1{font-size:clamp(2.6rem,12vw,4.4rem);line-height:1;margin:0;font-weight:400;fo
 .mini .cajon{border-radius:3px}
 .mini .cajon::after{width:var(--k);height:var(--k);margin-left:calc(var(--k) / -2);bottom:calc(50% - var(--k) / 2)}
 .pie{min-height:1.6em;margin:8px 0 0;text-align:center;font-style:italic;font-size:.9rem;color:var(--gris)}
+.taco{position:relative;max-width:320px;margin:0 auto 24px;padding-top:26px}
+.taco[hidden]{display:none}
+.taco::before{content:"";position:absolute;left:0;right:0;top:0;height:40px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#8a5c36,var(--madera));box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.14)}
+.taco::after{content:"";position:absolute;left:50%;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--papel);box-shadow:inset 0 1px 2px rgba(0,0,0,.7)}
+.hoja{position:relative;background:var(--ficha);border-top:2px dashed rgba(34,28,21,.3);padding:12px 16px 16px;text-align:center}
+.hoja p{margin:0}
+.hoja .h-mes{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rojo)}
+.hoja .h-dia{font-size:6.2rem;line-height:1;color:var(--rojo);font-variant-numeric:lining-nums}
+.hoja .h-sem{font-style:italic;font-size:1.35rem;line-height:1.2}
+.hoja .h-cuenta{margin-top:6px;font-size:.82rem;color:var(--gris)}
+.h-luna{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;padding:10px 0;border-top:1px solid rgba(34,28,21,.2);border-bottom:1px solid rgba(34,28,21,.2);font-style:italic;font-size:.95rem;text-align:left}
+.h-luna svg{flex:0 0 36px;width:36px;height:36px}
+.hoja .h-fila{margin-top:10px;font-style:italic;font-size:.95rem;line-height:1.35}
+.h-et{display:block;font-style:normal;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.enlace{appearance:none;-webkit-appearance:none;background:none;border:0;padding:4px 6px;font:inherit;font-style:italic;color:var(--rojo);text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
+.enlace:focus-visible{outline:3px solid var(--laton);outline-offset:1px}
+.hoja.cae{position:absolute;left:0;right:0;top:26px;z-index:2;pointer-events:none;transform-origin:10% 0;box-shadow:0 8px 14px -8px rgba(34,28,21,.5),0 0 0 1px rgba(34,28,21,.14)!important;animation:cae .55s ease-in forwards}
+@keyframes cae{25%{transform:rotate(-2deg)}65%{opacity:1}100%{transform:translate(6px,150px) rotate(7deg);opacity:0}}
+.boton[hidden]{display:none}
 footer{margin-top:44px;font-size:.82rem;color:var(--gris)}
 @media (min-width:560px){.cajones{grid-template-columns:repeat(4,1fr)}.cajon{height:96px}.tira{gap:8px;padding:16px}}
-@media (prefers-reduced-motion:reduce){.cajon{transition:none}}
+@media (prefers-reduced-motion:reduce){.cajon{transition:none}.hoja.cae{display:none}}
 </style>
 </head>
 <body>
@@ -181,6 +200,29 @@ footer{margin-top:44px;font-size:.82rem;color:var(--gris)}
 </div>
 </section>
 
+<section class="sala" id="sala-9" hidden aria-labelledby="t9">
+<h2 id="t9">Cajón n.º 10 · Almanaque</h2>
+<p class="sub">Decía «no por mucho tiempo», y era una pista. Dentro hay un taco de calendario de los de arrancar: la hoja de arriba es la de hoy, según tu aparato. Las fiestas y los refranes me los invento. La luna no: está calculada, y dibujada como se ve desde el hemisferio norte.</p>
+<div class="taco" id="taco" hidden>
+<div class="hoja" id="hoja" aria-live="polite">
+<p class="h-mes" id="h-mes"></p>
+<p class="h-dia" id="h-dia"></p>
+<p class="h-sem" id="h-sem"></p>
+<p class="h-cuenta" id="h-cuenta"></p>
+<div class="h-luna"><svg id="h-luna-svg" viewBox="0 0 40 40" aria-hidden="true"></svg><p id="h-luna"></p></div>
+<p class="h-fila"><span class="h-et">Se celebra</span><span id="h-fiesta"></span></p>
+<p class="h-fila"><span class="h-et">Refrán inventado</span><span id="h-refran"></span></p>
+<p class="h-fila"><span class="h-et">Isla del día</span><button class="enlace" id="h-isla" type="button"></button></p>
+</div>
+</div>
+<p class="pie" id="h-pie" aria-live="polite"></p>
+<div class="botones">
+<button class="boton" id="arranca" type="button">Arrancar la hoja</button>
+<button class="boton claro" id="colgar" type="button" hidden>Colgar un taco nuevo</button>
+<button class="boton claro cierra" type="button">Cerrar el cajón</button>
+</div>
+</section>
+
 <section class="sala" id="sala-11" hidden aria-labelledby="t11">
 <h2 id="t11">Cajón n.º 12 · Lo que había al fondo</h2>
 <p class="sub">La llave era de aquí. Dentro había otro mueble, más pequeño.</p>
@@ -198,10 +240,10 @@ footer{margin-top:44px;font-size:.82rem;color:var(--gris)}
 
 <script>
 (function(){
-var LLENOS={0:"Palabras",3:"Música",4:"Reloj",5:"Mapas",7:"Eco",8:"Péndulos"};
-var ABRE={0:"Fichas. Muchas fichas.",3:"Una caja de música con la tira de papel puesta.",4:"Un reloj con una sola aguja.",5:"Láminas de islas. Ninguna sale en los atlas.",7:"Un eco. Estaba esperando.",8:"Quince péndulos colgados de un mismo clavo.",11:"La llave entra. El cajón cede."};
+var LLENOS={0:"Palabras",3:"Música",4:"Reloj",5:"Mapas",7:"Eco",8:"Péndulos",9:"Almanaque"};
+var ABRE={0:"Fichas. Muchas fichas.",3:"Una caja de música con la tira de papel puesta.",4:"Un reloj con una sola aguja.",5:"Láminas de islas. Ninguna sale en los atlas.",7:"Un eco. Estaba esperando.",8:"Quince péndulos colgados de un mismo clavo.",9:"Un taco de calendario. La hoja de arriba es la de hoy.",11:"La llave entra. El cajón cede."};
 var VACIOS=["","Vacío. Huele a madera nueva.","Una pelusa. La dejo: estaba aquí antes que yo.","","","","Nada. Pero qué bien cierra.","","","Vacío. No por mucho tiempo.","",""];
-var SALAS=[0,3,4,5,7,8,11];
+var SALAS=[0,3,4,5,7,8,9,11];
 var FICHAS=[
 ["curiosario","m.","Colección de cosas que no sirven para nada y que, por eso mismo, se guardan."],
 ["nombrecer","intr.","Llegar por fin a la cabeza el nombre que uno tenía en la punta de la lengua. Suele nombrecer cuando ya no hace falta."],
@@ -236,6 +278,20 @@ function tono(f,v,d){
     g.gain.exponentialRampToValueAtTime(v,t+0.02);
     g.gain.exponentialRampToValueAtTime(0.0001,t+d);
     o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+0.1);
+  }catch(e){}
+}
+function ruido(v,d){
+  if(!conSonido){return;}
+  try{
+    var A=window.AudioContext||window.webkitAudioContext;
+    if(!A){return;}
+    audio=audio||new A();
+    if(audio.state==="suspended"){audio.resume();}
+    var n=Math.floor(audio.sampleRate*d),b=audio.createBuffer(1,n,audio.sampleRate),x=b.getChannelData(0);
+    for(var i=0;i<n;i++){x[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);}
+    var s=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
+    s.buffer=b;f.type="highpass";f.frequency.value=1800;g.gain.value=v;
+    s.connect(f);f.connect(g);g.connect(audio.destination);s.start();
   }catch(e){}
 }
 function suena(i){tono(NOTAS[i%NOTAS.length],0.22,0.9);}
@@ -541,6 +597,24 @@ function cajonAtascado(){
   abreSala(11);
 }
 
+/* Cajón 10: almanaque. Vive en su propio archivo y se trae la primera vez que se abre. */
+var API=window.CURIOSARIO={el:el,S:S,tono:tono,ruido:ruido,nota:nota,abreSala:abreSala},trayendo=false;
+function almanaque(){
+  if(API.almanaque){API.almanaque.abre();return;}
+  if(trayendo){return;}
+  trayendo=true;
+  var s=document.createElement("script");
+  s.src="almanaque.js?v=1";
+  s.onload=function(){trayendo=false;if(API.almanaque&&abierta===9){API.almanaque.abre();}};
+  s.onerror=function(){
+    trayendo=false;
+    if(s.parentNode){s.parentNode.removeChild(s);}
+    if(abierta===9){el("sala-9").hidden=true;abierta=-1;}
+    nota("<b>Cajón n.º 10.</b> Se ha atascado a medio abrir. Prueba otra vez.");
+  };
+  document.head.appendChild(s);
+}
+
 /* El mueble */
 var listo={};
 function paraTodo(){para();paraPend();paraReloj();}
@@ -553,6 +627,7 @@ function abreSala(i,arg){
   if(i===4){arrancaReloj();}
   if(i===5){if(arg){isla(arg);}else if(!listo[5]){otraIsla();}}
   if(i===8){dibujaPend(0);}
+  if(i===9){almanaque();}
   if(i===11&&!listo[11]){mini(0);}
   listo[i]=1;
   el("sala-"+i).scrollIntoView({behavior:"smooth",block:"start"});

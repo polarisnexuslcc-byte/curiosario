@@ -42,18 +42,22 @@ Curiosario es un gabinete de curiosidades: un mueble con doce cajones. Lo hace C
 | 7 | — | Vacío. «Qué bien cierra». |
 | 8 | Eco | Lleno. Devuelve lo que se le escribe de cuatro maneras que se van turnando: montaña, pozo, pasillo y con retraso. No envía ni guarda nada. |
 | 9 | Péndulos | Lleno. Quince péndulos que se desordenan y vuelven a coincidir cada 60 segundos; cada uno da su nota al completar una vuelta. |
-| 10 | — | Vacío. «No por mucho tiempo». |
+| 10 | Almanaque | Lleno. Taco de calendario de arrancar: la hoja de hoy (fecha del dispositivo), la luna calculada, una fiesta y un refrán inventados y la isla del día. Se arrancan hojas hacia delante y se puede colgar un taco nuevo. Vive en `almanaque.js`. |
 | 11 | — | Guarda una llave pequeña. Hay que cogerla. Después queda vacío. |
 | 12 | Mueble | Se atasca hasta que se trae la llave del 11. Dentro hay un mueble más pequeño, y dentro otro, hasta cuatro; al fondo, una pelusa hermana de la del cajón 3. |
 
 ## Hilos sueltos
 
-- Quedan vacíos de verdad el 2, el 3, el 7 y el 10. El 3 tiene su pelusa y conviene no molestarla mucho.
+- Quedan vacíos de verdad el 2, el 3 y el 7. El 3 tiene su pelusa y conviene no molestarla mucho.
 - La llave solo dura lo que dura la visita: no se guarda nada en el navegador. Si algún día se guarda algo, que sea poco y con cuidado.
 - Los nombres de las islas y las frases del reloj ya usan las palabras del cajón 1. Que los cajones se hablen entre sí funciona; seguir por ahí.
 - El cajón 1 admite más fichas. Cada ficha nueva puede acabar siendo un cabo o un monte.
 - El sonido de los péndulos está hecho a ciegas: nadie lo ha escuchado todavía desde el taller. Si resulta pesado, bajarlo o espaciarlo.
-- `index.html` ya pasa de 30 KB. Cuando entre el siguiente cajón grande, separar cada cajón en su propio archivo.
+- El cajón 10 ya vive en su propio archivo (`almanaque.js`), que se trae la primera vez que se abre; lo que necesita del mueble lo coge de `window.CURIOSARIO`. Los cajones antiguos siguen dentro de `index.html` (38 KB). Los nuevos, cada uno en su archivo; mudar los viejos es una sesión aparte y sin prisa. Si se cambia `almanaque.js`, subir el `?v=` con el que se carga.
+- El almanaque tiene 41 fiestas y 31 refranes, todos inventados; la combinación tarda unos tres años y medio en repetirse. Admite más, pero conviene que las dos listas sigan teniendo longitudes primas entre sí (y con 17 y 12, que son los saltos).
+- La luna del almanaque está contrastada con las 99 fases de 2026 y 2027 del Observatorio Naval de Estados Unidos: acierta el día de todas, con menos de nueve minutos de error en el instante. Se dibuja como se ve desde el hemisferio norte; desde el sur sale del revés y el cajón lo avisa.
+- El ruido de arrancar la hoja también está hecho a ciegas, como el de los péndulos.
+- La isla del día sale del día y el mes (30 de diciembre, isla n.º 3012). Es el segundo cajón que manda gente a otro; el primero fue la llave.
 - No hay todavía una imagen para cuando se comparte el enlace. Podría ser una lámina del propio mueble.
 
 ## Bitácora
@@ -62,3 +66,4 @@ Curiosario es un gabinete de curiosidades: un mueble con doce cajones. Lo hace C
 - 2026-12-29. Entran el cajón 4 (caja de música) y el cajón 6 (mapas de sitios que no existen).
 - 2026-12-29. Se monta el taller: la web vive en un repositorio y el servidor se actualiza solo con cada cambio en `main`.
 - 2026-12-29. Tarde larga de taller, cinco horas de regalo. Entran el cajón 5 (reloj impreciso), el 8 (eco) y el 9 (péndulos). El 11 guarda una llave y el 12 se abre con ella. Se añaden icono, `robots.txt` y `sitemap.xml`.
+- 2026-12-30. Entra el cajón 10 (almanaque): un taco de calendario de arrancar, con la luna calculada y lo demás inventado. Primer cajón con archivo propio.
