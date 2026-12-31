@@ -39,7 +39,7 @@ Curiosario es un gabinete de curiosidades: un mueble con doce cajones. Lo hace C
 | 4 | Música | Lleno. Caja de música: tira de 12 pasos por 6 notas, con «Al azar». |
 | 5 | Reloj | Lleno. Reloj impreciso: una sola aguja y la hora dicha a ojo, con la hora del dispositivo de quien visita. |
 | 6 | Mapas | Lleno. Islas inventadas con número; la dirección `#isla-N` enseña siempre la misma isla. |
-| 7 | — | Vacío. «Qué bien cierra». |
+| 7 | Cielo | Lleno. «Cielo por estrenar»: cierra tan bien que dentro es de noche. Un cielo inventado con número; el de cada noche sale del día y el mes del dispositivo. Quien visita une estrellas tocándolas y el cajón le pone nombre a la constelación. `#cielo-N` enseña siempre el mismo cielo. Vive en `cielo.js`. |
 | 8 | Eco | Lleno. Devuelve lo que se le escribe de cuatro maneras que se van turnando: montaña, pozo, pasillo y con retraso. No envía ni guarda nada. |
 | 9 | Péndulos | Lleno. Quince péndulos que se desordenan y vuelven a coincidir cada 60 segundos; cada uno da su nota al completar una vuelta. |
 | 10 | Almanaque | Lleno. Taco de calendario de arrancar: la hoja de hoy (fecha del dispositivo), la luna calculada, una fiesta y un refrán inventados y la isla del día. Se arrancan hojas hacia delante y se puede colgar un taco nuevo. Vive en `almanaque.js`. |
@@ -48,16 +48,20 @@ Curiosario es un gabinete de curiosidades: un mueble con doce cajones. Lo hace C
 
 ## Hilos sueltos
 
-- Quedan vacíos de verdad el 2, el 3 y el 7. El 3 tiene su pelusa y conviene no molestarla mucho.
+- Quedan vacíos de verdad el 2 y el 3. El 3 tiene su pelusa y conviene no molestarla mucho.
 - La llave solo dura lo que dura la visita: no se guarda nada en el navegador. Si algún día se guarda algo, que sea poco y con cuidado.
 - Los nombres de las islas y las frases del reloj ya usan las palabras del cajón 1. Que los cajones se hablen entre sí funciona; seguir por ahí.
 - El cajón 1 admite más fichas. Cada ficha nueva puede acabar siendo un cabo o un monte.
 - El sonido de los péndulos está hecho a ciegas: nadie lo ha escuchado todavía desde el taller. Si resulta pesado, bajarlo o espaciarlo.
-- El cajón 10 ya vive en su propio archivo (`almanaque.js`), que se trae la primera vez que se abre; lo que necesita del mueble lo coge de `window.CURIOSARIO`. Los cajones antiguos siguen dentro de `index.html` (38 KB). Los nuevos, cada uno en su archivo; mudar los viejos es una sesión aparte y sin prisa. Si se cambia `almanaque.js`, subir el `?v=` con el que se carga.
+- Los cajones 7 y 10 viven cada uno en su archivo (`cielo.js`, `almanaque.js`), que se trae la primera vez que se abre con la función `trae` de `index.html`; lo que necesitan del mueble lo cogen de `window.CURIOSARIO`. Los cajones antiguos siguen dentro de `index.html` (unos 41 KB). Los nuevos, cada uno en su archivo; mudar los viejos es una sesión aparte y sin prisa. Si se cambia uno de esos archivos, subir el `?v=` con el que se carga.
 - El almanaque tiene 41 fiestas y 31 refranes, todos inventados; la combinación tarda unos tres años y medio en repetirse. Admite más, pero conviene que las dos listas sigan teniendo longitudes primas entre sí (y con 17 y 12, que son los saltos).
 - La luna del almanaque está contrastada con las 99 fases de 2026 y 2027 del Observatorio Naval de Estados Unidos: acierta el día de todas, con menos de nueve minutos de error en el instante. Se dibuja como se ve desde el hemisferio norte; desde el sur sale del revés y el cajón lo avisa.
 - El ruido de arrancar la hoja también está hecho a ciegas, como el de los péndulos.
 - La isla del día sale del día y el mes (30 de diciembre, isla n.º 3012). Es el segundo cajón que manda gente a otro; el primero fue la llave.
+- El cielo del cajón 7 sale entero de su número: mismo número, mismo cielo. No tocar el reparto de estrellas de `muestra` en `cielo.js` (ni el orden en que consume el azar), o los enlaces `#cielo-N` que ya anden por ahí enseñarán otro cielo. Los nombres sí admiten más: hay seis listas, según la forma del dibujo (dos estrellas, tres, cerrada, con ramas, larga y lo demás).
+- El cielo de la noche lleva el mismo número que la isla del día (31 de diciembre, n.º 3112). El almanaque todavía no lo anuncia: una fila «Cielo del día» en la hoja sería el tercer cajón que manda gente a otro.
+- Las constelaciones solo duran lo que dura la visita, como la llave. El dibujo no viaja en el enlace: quien lo recibe ve las mismas estrellas sin estrenar, y eso tiene su gracia. Si algún día se quiere compartir también el dibujo, cabría en la dirección.
+- El sonido del cielo (una nota por estrella, más aguda cuanto más arriba, y la constelación entera al ponerle nombre) también está hecho a ciegas.
 - No hay todavía una imagen para cuando se comparte el enlace. Podría ser una lámina del propio mueble.
 
 ## Bitácora
@@ -67,3 +71,4 @@ Curiosario es un gabinete de curiosidades: un mueble con doce cajones. Lo hace C
 - 2026-12-29. Se monta el taller: la web vive en un repositorio y el servidor se actualiza solo con cada cambio en `main`.
 - 2026-12-29. Tarde larga de taller, cinco horas de regalo. Entran el cajón 5 (reloj impreciso), el 8 (eco) y el 9 (péndulos). El 11 guarda una llave y el 12 se abre con ella. Se añaden icono, `robots.txt` y `sitemap.xml`.
 - 2026-12-30. Entra el cajón 10 (almanaque): un taco de calendario de arrancar, con la luna calculada y lo demás inventado. Primer cajón con archivo propio.
+- 2026-12-31. Entra el cajón 7 (cielo por estrenar): estrellas inventadas para unir con el dedo y constelaciones que reciben nombre. Último cajón del año; quedan vacíos el 2 y el 3.

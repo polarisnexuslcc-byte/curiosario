@@ -98,9 +98,26 @@ h1{font-size:clamp(2.6rem,12vw,4.4rem);line-height:1;margin:0;font-weight:400;fo
 .hoja.cae{position:absolute;left:0;right:0;top:26px;z-index:2;pointer-events:none;transform-origin:10% 0;box-shadow:0 8px 14px -8px rgba(34,28,21,.5),0 0 0 1px rgba(34,28,21,.14)!important;animation:cae .55s ease-in forwards}
 @keyframes cae{25%{transform:rotate(-2deg)}65%{opacity:1}100%{transform:translate(6px,150px) rotate(7deg);opacity:0}}
 .boton[hidden]{display:none}
+.noche{background:var(--tinta)}
+.noche h3{color:var(--papel)}
+.noche .num{color:#b9ab8c}
+.noche svg{touch-action:manipulation}
+.noche text{fill:#e9d9b0;pointer-events:none;paint-order:stroke;stroke:var(--tinta);stroke-width:3px;stroke-linejoin:round}
+.estrella{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.estrella .aro{stroke:var(--laton);stroke-width:0}
+.estrella.en .aro{stroke-width:1.1}
+.estrella.punta .aro{stroke-width:2.2}
+.estrella:focus-visible .aro{stroke:#fbf7ec;stroke-width:1.4;stroke-dasharray:2.5 2}
+@keyframes titila{50%{opacity:.08}}
+.cedula{background:var(--ficha);border-radius:4px;box-shadow:0 10px 18px -12px rgba(34,28,21,.6),0 0 0 1px rgba(34,28,21,.12);padding:12px 16px 14px;margin-top:6px;transform:rotate(.4deg)}
+.cedula[hidden]{display:none}
+.cedula p{margin:0}
+.cedula .c-et{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.cedula .c-nom{font-style:italic;font-size:1.6rem;line-height:1.15;margin:.2rem 0 .35rem}
+.cedula .c-txt{font-size:.95rem}
 footer{margin-top:44px;font-size:.82rem;color:var(--gris)}
 @media (min-width:560px){.cajones{grid-template-columns:repeat(4,1fr)}.cajon{height:96px}.tira{gap:8px;padding:16px}}
-@media (prefers-reduced-motion:reduce){.cajon{transition:none}.hoja.cae{display:none}}
+@media (prefers-reduced-motion:reduce){.cajon{transition:none}.hoja.cae{display:none}.polvo circle{animation:none!important}}
 </style>
 </head>
 <body>
@@ -173,6 +190,29 @@ footer{margin-top:44px;font-size:.82rem;color:var(--gris)}
 </div>
 </section>
 
+<section class="sala" id="sala-6" hidden aria-labelledby="t6">
+<h2 id="t6">Cajón n.º 7 · Cielo por estrenar</h2>
+<p class="sub">Decía «qué bien cierra», y cierra tan bien que dentro es de noche. Las estrellas de aquí no son las de fuera: las reparto yo, y cada noche toca un cielo distinto, según la fecha de tu aparato. Ninguna tiene constelación todavía. Une unas cuantas tocándolas y le busco nombre a lo que salga. Los nombres, y lo que cuento de ellas, me los invento.</p>
+<div class="lamina noche" id="cielo-l" hidden>
+<h3 id="cielo-t"></h3>
+<p class="num" id="cielo-n"></p>
+<svg id="cielo" viewBox="0 0 360 300" role="group" aria-label="Cielo inventado. Cada estrella es un botón."></svg>
+</div>
+<p class="pie" id="c-pie" aria-live="polite"></p>
+<div class="cedula" id="c-ced" hidden aria-live="polite">
+<p class="c-et" id="c-et"></p>
+<p class="c-nom" id="c-nom"></p>
+<p class="c-txt" id="c-txt"></p>
+</div>
+<div class="botones">
+<button class="boton" id="c-nombra" type="button">Ponerle nombre</button>
+<button class="boton claro" id="c-deshace" type="button">Deshacer</button>
+<button class="boton claro" id="c-otro" type="button">Otro cielo</button>
+<button class="boton claro" id="c-hoy" type="button" hidden>El de esta noche</button>
+<button class="boton claro cierra" type="button">Cerrar el cajón</button>
+</div>
+</section>
+
 <section class="sala" id="sala-7" hidden aria-labelledby="t7">
 <h2 id="t7">Cajón n.º 8 · Un eco</h2>
 <p class="sub">Dile algo y te lo devuelve, cada vez a su manera. Lo que escribes no sale de tu pantalla: no se envía ni se guarda en ningún sitio.</p>
@@ -240,10 +280,10 @@ footer{margin-top:44px;font-size:.82rem;color:var(--gris)}
 
 <script>
 (function(){
-var LLENOS={0:"Palabras",3:"Música",4:"Reloj",5:"Mapas",7:"Eco",8:"Péndulos",9:"Almanaque"};
-var ABRE={0:"Fichas. Muchas fichas.",3:"Una caja de música con la tira de papel puesta.",4:"Un reloj con una sola aguja.",5:"Láminas de islas. Ninguna sale en los atlas.",7:"Un eco. Estaba esperando.",8:"Quince péndulos colgados de un mismo clavo.",9:"Un taco de calendario. La hoja de arriba es la de hoy.",11:"La llave entra. El cajón cede."};
+var LLENOS={0:"Palabras",3:"Música",4:"Reloj",5:"Mapas",6:"Cielo",7:"Eco",8:"Péndulos",9:"Almanaque"};
+var ABRE={0:"Fichas. Muchas fichas.",3:"Una caja de música con la tira de papel puesta.",4:"Un reloj con una sola aguja.",5:"Láminas de islas. Ninguna sale en los atlas.",6:"Dentro es de noche. Hay estrellas sueltas.",7:"Un eco. Estaba esperando.",8:"Quince péndulos colgados de un mismo clavo.",9:"Un taco de calendario. La hoja de arriba es la de hoy.",11:"La llave entra. El cajón cede."};
 var VACIOS=["","Vacío. Huele a madera nueva.","Una pelusa. La dejo: estaba aquí antes que yo.","","","","Nada. Pero qué bien cierra.","","","Vacío. No por mucho tiempo.","",""];
-var SALAS=[0,3,4,5,7,8,9,11];
+var SALAS=[0,3,4,5,6,7,8,9,11];
 var FICHAS=[
 ["curiosario","m.","Colección de cosas que no sirven para nada y que, por eso mismo, se guardan."],
 ["nombrecer","intr.","Llegar por fin a la cabeza el nombre que uno tenía en la punta de la lengua. Suele nombrecer cuando ya no hace falta."],
@@ -597,20 +637,20 @@ function cajonAtascado(){
   abreSala(11);
 }
 
-/* Cajón 10: almanaque. Vive en su propio archivo y se trae la primera vez que se abre. */
-var API=window.CURIOSARIO={el:el,S:S,tono:tono,ruido:ruido,nota:nota,abreSala:abreSala},trayendo=false;
-function almanaque(){
-  if(API.almanaque){API.almanaque.abre();return;}
-  if(trayendo){return;}
-  trayendo=true;
+/* Cajones con archivo propio (el 7, cielo; el 10, almanaque). Cada uno se trae la primera vez que se abre. */
+var API=window.CURIOSARIO={el:el,S:S,tono:tono,ruido:ruido,nota:nota,abreSala:abreSala,azarDe:azarDe},trayendo={};
+function trae(i,clave,archivo,arg){
+  if(API[clave]){API[clave].abre(arg);return;}
+  if(trayendo[clave]){return;}
+  trayendo[clave]=true;
   var s=document.createElement("script");
-  s.src="almanaque.js?v=1";
-  s.onload=function(){trayendo=false;if(API.almanaque&&abierta===9){API.almanaque.abre();}};
+  s.src=archivo;
+  s.onload=function(){trayendo[clave]=false;if(API[clave]&&abierta===i){API[clave].abre(arg);}};
   s.onerror=function(){
-    trayendo=false;
+    trayendo[clave]=false;
     if(s.parentNode){s.parentNode.removeChild(s);}
-    if(abierta===9){el("sala-9").hidden=true;abierta=-1;}
-    nota("<b>Cajón n.º 10.</b> Se ha atascado a medio abrir. Prueba otra vez.");
+    if(abierta===i){el("sala-"+i).hidden=true;abierta=-1;}
+    nota("<b>Cajón n.º "+(i+1)+".</b> Se ha atascado a medio abrir. Prueba otra vez.");
   };
   document.head.appendChild(s);
 }
@@ -627,7 +667,8 @@ function abreSala(i,arg){
   if(i===4){arrancaReloj();}
   if(i===5){if(arg){isla(arg);}else if(!listo[5]){otraIsla();}}
   if(i===8){dibujaPend(0);}
-  if(i===9){almanaque();}
+  if(i===6){trae(6,"cielo","cielo.js?v=1",arg);}
+  if(i===9){trae(9,"almanaque","almanaque.js?v=1");}
   if(i===11&&!listo[11]){mini(0);}
   listo[i]=1;
   el("sala-"+i).scrollIntoView({behavior:"smooth",block:"start"});
@@ -673,8 +714,8 @@ el("eco-f").addEventListener("submit",dice);
 el("suelta").addEventListener("click",sueltaPend);
 el("quieta").addEventListener("click",paraPend);
 el("sonido").addEventListener("click",function(){conSonido=!conSonido;ponSonido();if(conSonido){suena(4);}else{para();}});
-var m=/^#isla-([0-9]{1,5})$/.exec(location.hash);
-if(m&&Number(m[1])>0){abreSala(5,Number(m[1]));}
+var m=/^#(isla|cielo)-([0-9]{1,5})$/.exec(location.hash);
+if(m&&Number(m[2])>0){abreSala(m[1]==="isla"?5:6,Number(m[2]));}
 })();
 </script>
 </body>
